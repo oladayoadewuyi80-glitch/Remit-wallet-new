@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send Money - Remit</title>
+<style>
+body{font-family:Arial;background:#f5f5f5;padding:20px}
+.box{background:white;padding:20px;border-radius:15px}
+input{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{width:100%;padding:15px;background:#6a11cb;color:white;border:none;border-radius:10px;font-size:18px}
+a{color:#6a11cb;text-decoration:none}
+</style>
+</head>
+<body>
+<a href="index.html">← Back</a>
+<h2>Send Money</h2>
+<p>Balance: ₦<span id="bal">205100</span></p>
+<div class="box">
+<input id="name" placeholder="Who are you sending to? e.g Mama">
+<input id="amount" type="number" placeholder="Amount e.g 5000">
+<button onclick="send()">Send Money</button>
+<p id="msg"></p>
+</div>
+<script>
+let bal = 205100;
+function send(){
+let n = document.getElementById('name').value;
+let a = Number(document.getElementById('amount').value);
+if(!n || !a){document.getElementById('msg').innerText="Please fill name and amount";return;}
+if(a > bal){document.getElementById('msg').innerText="Not enough money!";return;}
+bal = bal - a;
+document.getElementById('bal').innerText = bal;
+document.getElementById('msg').innerText = "✅ Sent ₦" + a + " to " + n + " successfully!";
+}
+</script>
+</body>
+</html>
