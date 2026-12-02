@@ -1,49 +1,14 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Remit Wallet - Dayo</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f6f7fb;padding:16px;padding-bottom:90px}
-.top{display:flex;justify-content:space-between;align-items:center;margin:8px 4px 16px}
-.top h1{font-size:32px;color:#0a0a5c}
-.avatar{width:44px;height:44px;border-radius:50%;background:#ffcc00;display:flex;align-items:center;justify-content:center;font-size:22px}
-.card{background:linear-gradient(135deg,#0a0a5c,#1e3aff,#2f6bff);border-radius:24px;padding:20px;color:white}
-.card small{background:rgba(255,255,255,.2);padding:5px 10px;border-radius:8px}
-.card h2{font-size:48px;margin:14px 0}
-.row{display:flex;gap:10px}
-.pill{flex:1;background:rgba(255,255,255,.35);padding:10px;border-radius:10px;font-weight:bold}
-.fund{width:100%;background:#00a35c;color:white;border:none;padding:15px;border-radius:30px;font-size:18px;font-weight:bold;margin-top:16px}
-.actions{display:flex;justify-content:space-between;margin:20px 4px}
-.act{text-align:center;font-size:13px}
-.circle{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 6px}
-.list{background:white;border-radius:20px;padding:16px}
-.list-head{display:flex;justify-content:space-between;margin-bottom:12px}
-.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
-.left{display:flex;gap:12px;align-items:center}
-.dot{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
-.red{color:#8b0000;font-weight:bold}.green{color:#00a35c;font-weight:bold}
-.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee}
-.nav div{text-align:center;font-size:12px}
-</style>
-</head>
-<body>
-<div class="top"><h1>Hi, Dayo</h1><div style="display:flex;gap:12px;align-items:center"><span style="font-size:26px">🔔</span><div class="avatar">👦🏾</div></div></div>
-<div class="card"><small>Total Balance</small><h2>₦205,100</h2><div class="row"><div class="pill">💲 USD $165</div><div class="pill">£ GBP £130</div></div><button class="fund">+ Fund Wallet</button></div>
-<div class="actions"><div class="act" onclick="location.href='send.html'">
-<div class="act"><div class="circle" style="background:#e6eeff">✈️</div>Send Money</div>
-<div class="act"><div class="circle" style="background:#e6f7ee">⬇️</div>Receive</div>
-<div class="act"><div class="circle" style="background:#f0e8ff">📱</div>Airtime</div>
-<div class="act"><div class="circle" style="background:#fff0dd">📶</div>Data</div>
-<div class="act"><div class="circle" style="background:#ffe9e9">🧾</div>Bills</div>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Remit Wallet</title>
+<style>body{font-family:sans-serif;background:#f6f0ff;padding:20px;margin:0} .top{background:#6d28d9;color:#fff;padding:20px;border-radius:16px} .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px} .btn{background:#fff;padding:20px;border-radius:16px;text-align:center;font-weight:bold;cursor:pointer} .btn span{font-size:26px;display:block} a{text-decoration:none;color:#000}</style>
+</head><body>
+<div class="top"><p>Good Evening</p><h1>₦205,100</h1><p>Available Balance</p></div>
+<div class="grid">
+<a href="send.html"><div class="btn"><span>💸</span>Send</div></a>
+<a href="receive.html"><div class="btn"><span>📥</span>Receive</div></a>
+<a href="airtime.html"><div class="btn"><span>📱</span>Buy Airtime</div></a>
+<a href="bills.html"><div class="btn"><span>💡</span>Pay Bills</div></a>
+<a href="history.html"><div class="btn"><span>📜</span>History</div></a>
+<a href="more.html"><div class="btn"><span>⚙️</span>More</div></a>
 </div>
-<div class="list"><div class="list-head"><b style="font-size:20px">Recent Activity</b><span style="color:#00a35c">See all ›</span></div>
-<div class="item"><div class="left"><div class="dot" style="background:#ffcc00">⚡</div><div><b>NEPA Electricity</b><br><small>Today • 08:30 AM</small></div></div><span class="red">-₦5,200</span></div>
-<div class="item"><div class="left"><div class="dot" style="background:#ffcc00">MTN</div><div><b>MTN Data</b><br><small>Today • 07:15 AM</small></div></div><span class="red">-₦1,500</span></div>
-<div class="item"><div class="left"><div class="dot" style="background:#4caf50;color:white">📞</div><div><b>MTN Airtime</b><br><small>Yesterday • 06:45 PM</small></div></div><span class="red">-₦1,000</span></div>
-<div class="item"><div class="left"><div class="dot" style="background:#00a35c;color:white">🏛️</div><div><b style="color:#00a35c">Salary</b><br><small>Yesterday • 09:00 AM</small></div></div><span class="green">+₦205,100</span></div>
-</div>
-<div class="nav"><div>🏠<br>Home</div><div>💼<br>Wallet</div><div>✈️<br>Send</div><div>🕒<br>History</div><div>👤<br>Profile</div></div>
-</body>
-  </html>
+</body></html>
