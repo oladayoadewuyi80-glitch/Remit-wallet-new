@@ -1,12 +1,25 @@
-<!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Receive from Abroad</title>
-<style>body{font-family:sans-serif;background:#f6f0ff;padding:20px} .box{background:#fff;padding:20px;border-radius:16px} .rate{background:#6d28d9;color:#fff;padding:14px;border-radius:12px;text-align:center} .acc{background:#f6f0ff;padding:14px;border-radius:12px;margin:10px 0} button{background:#6d28d9;color:#fff;border:0;padding:14px;width:100%;border-radius:12px;font-size:16px} a{color:#6d28d9}</style>
-</head><body>
-<div class="box"><h2>🌍 Receive from Abroad</h2>
-<div class="rate"><b>$1 = ₦1,550</b><br>Today's Rate • No hidden fee</div>
-<div class="acc"><b>🇺🇸 USD Account</b><br>Acct: 1234567890<br>Bank: Remit Wallet<br>Routing: 021000021</div>
-<div class="acc"><b>🇬🇧 GBP Account</b><br>Acct: 98765432<br>Sort Code: 04-00-04</div>
-<div class="acc"><b>🇪🇺 EUR Account</b><br>IBAN: DE89 3704 0044 0532 0130 00</div>
-<p>Share this link to person abroad:<br><b>remit-wallet-new.vercel.app/abroad.html</b></p>
-<button onclick="alert('Link copied! Share am to person abroad')">Copy My Link</button><br><br><a href="index.html">← Back Home</a></div>
-</body></html>
+<script>
+function copyLink() {
+  var link = "https://remit-wallet-new.vercel.app/abroad.html";
+  // Try modern copy
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(link).then(function(){
+      alert("Link copied! Share am to person abroad");
+    }).catch(function(){
+      fallbackCopy(link);
+    });
+  } else {
+    fallbackCopy(link);
+  }
+}
+
+function fallbackCopy(text) {
+  var temp = document.createElement("textarea");
+  temp.value = text;
+  document.body.appendChild(temp);
+  temp.select();
+  document.execCommand("copy");
+  document.body.removeChild(temp);
+  alert("Link copied! Share am to person abroad");
+}
+</script>
