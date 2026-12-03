@@ -2,59 +2,58 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Remit Wallet</title>
+<title>Remit - Home</title>
 <style>
-body{font-family:Arial; background:#F5F0FA; padding:16px; margin:0;}
-.header{background:#6A1B9A; color:white; padding:20px; border-radius:20px;}
-.header p{margin:0; font-size:14px; opacity:0.9;}
-.balance{font-size:32px; font-weight:bold; margin:8px 0;}
-.acct{font-size:14px; background:rgba(255,255,255,0.2); padding:8px 12px; border-radius:20px; display:inline-block; margin-top:8px;}
-.grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0;}
-.action{background:white; border-radius:16px; padding:14px 4px; text-align:center; font-size:13px; font-weight:bold; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,0.05);}
-.action span{font-size:24px; display:block; margin-bottom:6px;}
-.card{background:white; padding:16px; border-radius:16px; margin-top:12px;}
-.tx{display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #eee;}
-.tx:last-child{border-bottom:none;}
-.green{color:#00C853;}
-.red{color:#E53935;}
-a{text-decoration:none; color:black;}
+body{font-family:Arial; background:#F5F0FA; margin:0; padding:15px;}
+.balance{background:#8E24AA; color:white; padding:20px; border-radius:20px;}
+.balance p{margin:5px 0;}
+#bal{font-size:30px; font-weight:bold;}
+#eye{cursor:pointer; font-size:20px;}
+.acct{font-size:13px; opacity:0.9;}
+.grid{display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px; margin-top:15px;}
+.grid a{background:white; border-radius:15px; padding:12px 5px; text-align:center; text-decoration:none; color:black; font-size:13px; font-weight:bold; display:block;}
+.grid a span{font-size:24px; display:block;}
+.card{background:white; border-radius:20px; padding:15px; margin-top:15px;}
+.row{display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #eee;}
+.green{color:green; font-weight:bold;}
+.red{color:red; font-weight:bold;}
 </style>
 </head>
 <body>
 
-<div class="header">
-<p>Balance <span onclick="toggleBalance()" style="cursor:pointer; font-size:20px;">👁️</span></p>
-<div class="balance" id="myBal">₦205,100</div>
-<p style="font-size:13px;">Acct: 8061234567 - Opay</p>
+<div class="balance">
+<p>Balance <span id="eye" onclick="toggleBal()">👁️</span></p>
+<p id="bal">₦205,100</p>
+<p class="acct">Acct: 8061234567 - Opay</p>
 </div>
 
 <div class="grid">
-<a href="#"><div class="action"><span>📤</span>Send</div></a>
-<a href="#"><div class="action"><span>📥</span>Receive</div></a>
-<a href="#"><div class="action"><span>📱</span>Airtime</div></a>
-<a href="#"><div class="action"><span>💡</span>Bills</div></a>
-<a href="#"><div class="action"><span>🕒</span>History</div></a>
-<a href="#"><div class="action"><span>💰</span>Fund Wallet</div></a>
-<a href="abroad.html"><div class="action"><span>🌍</span>From Abroad</div></a>
-<a href="#"><div class="action"><span>•••</span>More</div></a>
+<a href="send.html"><span>📤</span>Send</a>
+<a href="receive.html"><span>📥</span>Receive</a>
+<a href="airtime.html"><span>📱</span>Airtime</a>
+<a href="bills.html"><span>💡</span>Bills</a>
+<a href="history.html"><span>🕒</span>History</a>
+<a href="fund.html"><span>💰</span>Fund Wallet</a>
+<a href="abroad.html"><span>🌍</span>From Abroad</a>
+<a href="more.html"><span>•••</span>More</a>
 </div>
 
 <div class="card">
-<b>Recent Transactions</b>
-<div class="tx"><div>💰 Received from James<br><small style="color:#888;">Today</small></div><b class="green">+₦50,000</b></div>
-<div class="tx"><div>📤 Sent to Mary<br><small style="color:#888;">Yesterday</small></div><b class="red">-₦20,000</b></div>
-<div class="tx"><div>📱 Airtime - MTN<br><small style="color:#888;">Yesterday</small></div><b class="red">-₦5,000</b></div>
+<h3>Recent Transactions</h3>
+<div class="row"><span>💰 Received from James<br><small>Today</small></span><span class="green">+₦50,000</span></div>
+<div class="row"><span>📤 Sent to Mary<br><small>Yesterday</small></span><span class="red">-₦20,000</span></div>
+<div class="row"><span>📱 Airtime - MTN<br><small>Yesterday</small></span><span class="red">-₦5,000</span></div>
 </div>
 
 <script>
-var showBal = true;
-function toggleBalance(){
-  if(showBal){
-    document.getElementById("myBal").innerText = "₦ ••••••";
-    showBal = false;
+var hidden = false;
+function toggleBal(){
+  if(hidden==false){
+    document.getElementById("bal").innerText = "₦ ••••••";
+    hidden = true;
   } else {
-    document.getElementById("myBal").innerText = "₦205,100";
-    showBal = true;
+    document.getElementById("bal").innerText = "₦205,100";
+    hidden = false;
   }
 }
 </script>
