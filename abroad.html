@@ -1,18 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remit - From Abroad</title>
+<style>
+body{font-family:Arial; background:#F5F0FA; padding:16px; margin:0;}
+.card{background:white; padding:16px; border-radius:16px; margin-bottom:12px;}
+button{width:100%; padding:14px; border:none; border-radius:12px; font-weight:bold; font-size:16px; cursor:pointer;}
+.purple{background:#6A1B9A; color:white;}
+.green{background:#00C853; color:white; margin-top:10px;}
+input,select{width:100%; padding:14px; border:1px solid #ddd; border-radius:12px; font-size:16px; box-sizing:border-box; margin-top:10px;}
+</style>
+</head>
+<body>
+<h2>🌍 From Abroad</h2>
+<p>Send money from abroad to Remit Wallet</p>
+
+<div class="card">
+<b>USD Account</b><br>
+Account Name: Remit Wallet<br>
+Account Number: 1234567890 (Demo)<br>
+Bank: UBA - To be updated
+</div>
+
+<div class="card">
+<b>GBP Account</b><br>
+Account Name: Remit Wallet<br>
+Account Number: 1234567891 (Demo)<br>
+Bank: UBA - To be updated
+</div>
+
+<div class="card">
+<b>EUR Account</b><br>
+Account Name: Remit Wallet<br>
+Account Number: 1234567892 (Demo)<br>
+Bank: UBA - To be updated
+</div>
+
+<div class="card">
+<p><b>Your Link:</b><br>https://remit-wallet-new.vercel.app/abroad.html</p>
+<button class="purple" onclick="copyLink()">Copy My Link</button>
+</div>
+
+<div class="card">
+<h3 style="margin:0;">💰 Fund Wallet</h3>
+<p style="color:#666; font-size:14px;">Type amount you wan fund</p>
+<input id="fundAmount" type="number" placeholder="Enter amount e.g. 50">
+<select id="fundCurrency">
+<option value="USD">USD - Dollar</option>
+<option value="NGN">NGN - Naira</option>
+</select>
+<button class="purple" onclick="showFundDetails()">Show Account To Send To</button>
+<div id="fundDetails" style="display:none; margin-top:14px; background:#F3E5F5; padding:12px; border-radius:12px;">
+<p id="fundText"></p>
+<p><b>Account Name:</b> Remit Wallet<br><b>Account Number:</b> 1234567890 (Demo)<br><b>Bank:</b> UBA</p>
+<button class="green" onclick="copyAcct()">Copy Account Number</button>
+</div>
+</div>
+
+<a href="index.html"><button style="background:#eee;">Back Home</button></a>
+
 <script>
 function copyLink() {
   var link = "https://remit-wallet-new.vercel.app/abroad.html";
-  // Try modern copy
   if (navigator.clipboard) {
     navigator.clipboard.writeText(link).then(function(){
       alert("Link copied! Share am to person abroad");
-    }).catch(function(){
-      fallbackCopy(link);
-    });
-  } else {
-    fallbackCopy(link);
-  }
+    }).catch(function(){ fallbackCopy(link); });
+  } else { fallbackCopy(link); }
 }
-
 function fallbackCopy(text) {
   var temp = document.createElement("textarea");
   temp.value = text;
@@ -22,4 +78,17 @@ function fallbackCopy(text) {
   document.body.removeChild(temp);
   alert("Link copied! Share am to person abroad");
 }
+function showFundDetails() {
+  var amt = document.getElementById("fundAmount").value;
+  var cur = document.getElementById("fundCurrency").value;
+  if(!amt){ alert("Please enter amount first"); return; }
+  document.getElementById("fundDetails").style.display="block";
+  document.getElementById("fundText").innerText = "You wan fund " + cur + " " + amt + ". Send to account below:";
+}
+function copyAcct() {
+  navigator.clipboard.writeText("1234567890");
+  alert("Account number copied!");
+}
 </script>
+</body>
+</html>
